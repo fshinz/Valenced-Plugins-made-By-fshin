@@ -5,8 +5,7 @@
 	"description": "Replaces Discord's emoji with Apple's colour emoji font.",
 	"author": "shin <1381008677301129257>",
 	"contributors": [
-		"PoomSmart (https://github.com/PoomSmart/EmojiFonts \"AppleColorEmoji-LQ font\")",
-		"Z3EM_EGY (https://github.com/Z3EM99/valenced-plugins \"Apple emoji font build\")"
+		"PoomSmart (https://github.com/PoomSmart/EmojiFonts \"AppleColorEmoji-LQ font\")"
 	],
 	"version": "1.0.0",
 	"dependencies": {

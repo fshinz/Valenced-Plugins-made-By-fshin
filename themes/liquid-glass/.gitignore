@@ -1,0 +1,3 @@
+# Source packs cloned by tools/fetch-packs.sh. Only the rendered icons under
+# assets/ are tracked.
+.packs/

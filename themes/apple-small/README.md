@@ -58,8 +58,11 @@ one line does the same thing.
 
 ## Artwork and licences
 
-Both fonts are Apple Color Emoji conversions — the artwork is Apple's, the
-conversion scripts are PoomSmart's (MIT). The font shipped here comes from the
-[Apple Emojis pack](https://github.com/Z3EM99/valenced-plugins) by Z3EM_EGY,
-which bundles the same Apple emoji. This plugin package itself is GPLv3, like the
-rest of this repository.
+The artwork is Apple's: the file shipped here is an Apple Color Emoji build
+(`CBDT`/`CBLC` bitmaps, family `AppleColorEmoji`), and the `LQ` build the pack
+is named after is the smaller cut of the same set. The tooling that turns
+Apple's font into a file an Android app can load is PoomSmart's
+[MIT-licensed EmojiFonts](https://github.com/PoomSmart/EmojiFonts) scripts.
+
+The emoji artwork belongs to Apple; this plugin package itself is GPLv3, like
+the rest of this repository.
