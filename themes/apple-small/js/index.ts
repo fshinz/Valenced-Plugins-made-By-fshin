@@ -3,34 +3,35 @@
 /**
  * Apple Small — an emoji pack for Valenced.
  *
- * Discord draws Unicode emoji with its own Twemoji assets. This pack swaps them
- * for Apple's artwork at 64px, which is the size Discord asks for at chat
- * scale, so the glyphs stay sharp without shipping a 160px set nobody sees.
+ * Discord draws Unicode emoji with its own font. An emoji pack can hand it a
+ * different one: point `font` at a font file and Discord draws every emoji the
+ * font covers with it, keeping its own artwork for anything left over. This pack
+ * ships Apple's colour emoji as one file, which is why there are no images here
+ * — a font covers the whole set in 23 MB and needs no per-emoji file names.
  *
- * How the images are found: `images` points at a folder, and the Themes API
- * looks each emoji up by Discord's own file name, `emoji-<codepoints>.png`, for
- * example `emoji-1f600.png` or `emoji-1f469-200d-2764-fe0f-200d-1f469.png`.
- * Names without `fe0f` are found too, so the files in `assets/emoji` work as
- * they came out of the emoji set. Anything missing falls back to Discord's
- * emoji, so the pack never leaves a hole.
+ * `FONT` is the only line to touch. The pack ships Apple's colour emoji font as
+ * bundled by the Valenced Apple Emojis pack; `tools/fetch-font.sh` swaps in
+ * PoomSmart's `AppleColorEmoji-LQ.ttc` (release 17.0.0), the smaller "LQ"
+ * build the original Liquid Glass repository uses, and rewrites this line.
  *
  * Registered in `preInit` so a picked pack is known before Discord renders.
  */
 
 const GROUP = 'apple-small'
 const PACK = 'apple-small'
+const FONT = 'assets/fonts/AppleEmojis.ttf'
 
 export default plugin({
 	preInit({ themes }) {
 		themes.registerGroup(GROUP, {
 			name: 'Apple Small',
-			description: `Apple's emoji at 64px, matching the size Discord draws.`,
+			description: `Apple's colour emoji, drawn by an emoji font.`,
 		})
 
 		themes.registerEmojiPack(GROUP, PACK, {
 			name: 'Apple Small',
-			description: `Discord's emoji replaced with Apple's 64px artwork.`,
-			images: 'assets/emoji',
+			description: `Discord's emoji replaced with Apple's colour emoji font.`,
+			font: FONT,
 		})
 	},
 })
