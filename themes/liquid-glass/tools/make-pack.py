@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 """
-Copies the pack's PNGs into `../assets/liquid-glass` and writes `../js/icons.ts`.
+Builds `../assets/liquid-glass` and `../js/icons.ts` from the packs in PACKS_ROOT.
 
-The pack is doraa's Liquid Glass set:
+What lands where
+----------------
+`tools/names.txt` has one line per asset name:
 
-    https://github.com/doraa-pyoncordstuff/doraa-pyoncordstuff
+    <asset name>  <TAB>  <path>  <TAB>  <source>
 
-    git clone --depth 1 https://github.com/dora727/doraa-pyoncordstuff.git
-    PACK_ROOT=/path/to/doraa-pyoncordstuff/Packs/LiquidGlass \\
-        python3 tools/make-pack.py
+`source` names a pack folder inside PACKS_ROOT. Files from `glass` are doraa's
+Liquid Glass artwork and are copied untouched. Anything else is another pack's
+drawing of the same icon, run through the Liquid Glass finish so a filled gap
+sits next to doraa's icons without looking pasted in.
 
-`tools/names.txt` decides which asset name a file answers to, so adding
-coverage or renaming an entry is a text edit there followed by a rerun. The
-Discord asset tree is kept as-is under `assets/liquid-glass`, the same way the
-Plumpy and Solar packs ship theirs, so a file is easy to find by path.
+Why the finish is alpha only
+----------------------------
+Discord tints icon files, so only the shape and the alpha reach the screen.
+doraa's own icons are pure white with a shaded alpha for that reason, and the
+finish here matches: the source's silhouette, scaled to doraa's alpha range,
+with a slight sheen from the top.
+
+Usage
+-----
+    tools/fetch-packs.sh          # clones the source packs into .packs/
+    python3 tools/make-pack.py    # or PACKS_ROOT=/path/to/packs ...
+
+Adding coverage or fixing a name is a line in `tools/names.txt` and a rerun.
 """
 
 from __future__ import annotations
@@ -24,48 +36,105 @@ import shutil
 import sys
 from pathlib import Path
 
+from PIL import Image, ImageChops
+
 PLUGIN = Path(__file__).resolve().parent.parent
 PACK_DIR = "liquid-glass"
 ASSETS = PLUGIN / "assets" / PACK_DIR
 MAP_TS = PLUGIN / "js" / "icons.ts"
 NAMES = Path(__file__).resolve().parent / "names.txt"
+DEFAULT_PACKS_ROOT = PLUGIN / ".packs"
+
+# doraa's Liquid Glass glyphs peak around 215/255 alpha with the body lower.
+ALPHA_PEAK = 215
+# How much brighter the top of a filled glyph is than its bottom.
+SHEEN = 0.12
 
 
-def read_names() -> list[tuple[str, str]]:
-    entries: list[tuple[str, str]] = []
+class Source:
+    """One pack folder, indexed by relative path."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+
+    def path_of(self, rel: str) -> Path:
+        return self.root / rel
+
+
+def read_names() -> list[tuple[str, str, str]]:
+    entries: list[tuple[str, str, str]] = []
     for line in NAMES.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        name, path = line.split("\t", 1)
-        entries.append((name, path))
+        name, path, source = line.split("\t")
+        entries.append((name, path, source))
     return entries
 
 
+def sheen(size: tuple[int, int]) -> Image.Image:
+    """Vertical brightening: 255 at the top, less towards the bottom."""
+    width, height = size
+    gradient = Image.linear_gradient("L").resize((width, height))
+    low = int(255 * (1 - SHEEN))
+    return gradient.point(lambda v: low + int((255 - low) * v / 255))
+
+
+def glassify(source: Image.Image) -> Image.Image:
+    """Repaints one glyph in the Liquid Glass recipe: white, shaded alpha."""
+    size = source.size
+    alpha = source.convert("RGBA").split()[3]
+
+    peak = max(alpha.getextrema()[1], 1)
+    alpha = alpha.point(lambda v: min(255, int(v * ALPHA_PEAK / peak)))
+    alpha = ImageChops.multiply(alpha, sheen(size))
+
+    result = Image.new("RGBA", size, (255, 255, 255, 0))
+    result.putalpha(alpha)
+    return result
+
+
 def main() -> int:
-    root = Path(os.environ.get("PACK_ROOT", ""))
-    if not root.is_dir():
-        print("Set PACK_ROOT to a checkout of the Liquid Glass pack.", file=sys.stderr)
+    packs_root = Path(os.environ.get("PACKS_ROOT", DEFAULT_PACKS_ROOT))
+    if not packs_root.is_dir():
+        print(
+            f"No packs at {packs_root}. Run tools/fetch-packs.sh, or set PACKS_ROOT.",
+            file=sys.stderr,
+        )
         return 2
 
     entries = read_names()
+    sources = {name: Source(path) for name in {s for _, _, s in entries}
+               if (path := packs_root / name).is_dir()}
+    missing_sources = {s for _, _, s in entries} - set(sources)
+    if missing_sources:
+        print("Missing pack folders in PACKS_ROOT: " + ", ".join(sorted(missing_sources)),
+              file=sys.stderr)
+        return 2
 
     if ASSETS.exists():
         shutil.rmtree(ASSETS)
     ASSETS.mkdir(parents=True)
 
     missing: list[str] = []
-    for _, path in entries:
-        source = root / path
-        if not source.is_file():
-            missing.append(path)
+    copied = rendered = 0
+    for _, path, source in entries:
+        file = sources[source].path_of(path)
+        if not file.is_file():
+            missing.append(f"{source}: {path}")
             continue
         target = ASSETS / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        if source == "glass":
+            shutil.copyfile(file, target)
+            copied += 1
+        else:
+            with Image.open(file) as image:
+                glassify(image).save(target, optimize=True)
+            rendered += 1
 
     rows = []
-    for name, path in entries:
+    for name, path, _ in entries:
         key = f"'{name}'" if re.search(r"[^A-Za-z0-9_$]", name) else name
         rows.append(f"\t{key}: `assets/{PACK_DIR}/{path}`,")
 
@@ -78,11 +147,12 @@ def main() -> int:
         + "\n}\n"
     )
 
-    print(f"copied {len(entries) - len(missing)} files and wrote {len(rows)} entries")
+    print(f"{copied} copied from Liquid Glass, {rendered} rendered in its finish")
+    print(f"{len(rows)} entries in js/icons.ts")
     if missing:
-        print(f"{len(missing)} files were missing from the pack:", file=sys.stderr)
-        for path in missing[:10]:
-            print("  " + path, file=sys.stderr)
+        print(f"{len(missing)} files were missing:", file=sys.stderr)
+        for line in missing[:10]:
+            print("  " + line, file=sys.stderr)
         return 1
     return 0
 
