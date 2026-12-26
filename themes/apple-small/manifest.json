@@ -7,7 +7,7 @@
 	"contributors": [
 		"PoomSmart (https://github.com/PoomSmart/EmojiFonts \"AppleColorEmoji-LQ font\")"
 	],
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"dependencies": {
 		"valenced.api": { "version": ">=1 <2" },
 		"discord": { "version": "*" },
