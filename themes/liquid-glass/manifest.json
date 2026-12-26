@@ -1,0 +1,17 @@
+{
+	"format": 1,
+	"id": "shin.liquid-glass-icons",
+	"name": "Liquid Glass Icons",
+	"description": "Replaces Discord's icons with doraa's glassy, rounded Liquid Glass set.",
+	"author": "shin <1381008677301129257>",
+	"contributors": ["doraa (https://github.com/dora727 \"Liquid Glass icon pack\")"],
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": { "version": ">=1 <2" },
+		"discord": { "version": "*" },
+		"valenced.api.themes": { "version": "*" }
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
