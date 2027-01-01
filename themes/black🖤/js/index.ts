@@ -1,7 +1,7 @@
 export default plugin({
     start({ themes }) {
         themes.registerGroup('black-theme', {
-            name: 'black🖤',
+            name: 'themes made by shin',
             description: 'minimal black theme',
         });
 
