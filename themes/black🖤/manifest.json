@@ -1,10 +1,10 @@
 {
         "format": 1,
         "id": "shin.black-themes",
-        "name": "black theme",
+        "name": "just a single theme",
         "description": "just a cool black theme",
         "author": "shin <1381008677301129257>",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "dependencies": {
                 "valenced.api": {
                         "version": ">=1 <2"
