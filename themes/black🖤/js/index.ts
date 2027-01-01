@@ -1,10 +1,3 @@
-/**
- * Obsidian Black — a pure black Discord theme.
- * Deep black surfaces, charcoal contrast, and neutral white accents.
- */
-
-/// <reference types="@valenced/themes-api" />
-
 export default plugin({
     start({ themes }) {
         themes.registerGroup('black-theme', {
@@ -74,8 +67,8 @@ export default plugin({
 
             MOBILE_CHANNEL_ITEM_BACKGROUND_SELECTED: '#1A1A1A',
 
-            MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#0D0D0D',
-            MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#101010',
+            MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
+            MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
             MOBILE_CHATINPUT_BORDER_DEFAULT: '#202020',
             MOBILE_CHATINPUT_BORDER_ACTIVE: '#505050',
 
