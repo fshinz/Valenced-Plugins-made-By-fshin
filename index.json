@@ -155,51 +155,6 @@
           }
         }
       }
-    },
-    "shin.liquid-glass-icons": {
-      "name": "Liquid Glass Icons",
-      "description": "Replaces Discord's icons with doraa's glassy, rounded Liquid Glass set.",
-      "author": "shin <1381008677301129257>",
-      "contributors": [
-        "doraa (https://github.com/dora727 \"Liquid Glass icon pack\")"
-      ],
-      "channels": {
-        "latest": "1.0.1"
-      },
-      "versions": {
-        "1.0.0": {
-          "url": "https://fshinz.github.io/Valenced-Plugins-made-By-fshin/pool/shin.liquid-glass-icons@1.0.0.zip",
-          "sha256": "b8fd7ad7631e26620d16e01677a1c294119f02e5f4b8ab8832680641fabd414a",
-          "size": 13139793,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            },
-            "valenced.api.themes": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.1": {
-          "url": "https://fshinz.github.io/Valenced-Plugins-made-By-fshin/pool/shin.liquid-glass-icons@1.0.1.zip",
-          "sha256": "6671deebd7f50edd8109509753397fd324717f9a916878f908fc06eb796e6585",
-          "size": 13822452,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            },
-            "valenced.api.themes": {
-              "version": "*"
-            }
-          }
-        }
-      }
     }
   }
 }
