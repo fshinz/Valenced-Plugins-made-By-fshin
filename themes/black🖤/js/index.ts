@@ -1,5 +1,8 @@
+/// <reference types="@valenced/themes-api" />
+
+// Registered in preInit so a picked theme is applied before Discord renders.
 export default plugin({
-    start({ themes }) {
+    preInit({ themes }) {
         themes.registerGroup('black-theme', {
             name: 'themes made by shin',
             description: 'minimal black theme',
@@ -67,13 +70,29 @@ export default plugin({
 
             MOBILE_CHANNEL_ITEM_BACKGROUND_SELECTED: '#1A1A1A',
 
+            // Chat input / composer (unsent message holder) across Discord versions.
             MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
             MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
             MOBILE_CHATINPUT_BORDER_DEFAULT: '#202020',
             MOBILE_CHATINPUT_BORDER_ACTIVE: '#505050',
+            CHAT_INPUT_BACKGROUND: '#000000',
+            CHAT_INPUT_CONTAINER_BACKGROUND: '#000000',
+            CHANNELTEXTAREA_BACKGROUND: '#000000',
+            REDESIGN_CHAT_INPUT_BACKGROUND: '#000000',
+            INPUT_BACKGROUND_DEFAULT: '#000000',
+            INPUT_BORDER_DEFAULT: '#202020',
+            INPUT_BORDER_ACTIVE: '#505050',
+            INPUT_PLACEHOLDER_TEXT_DEFAULT: '#777777',
+            CHAT_BACKGROUND_DEFAULT: '#050505',
+            CHAT_BORDER: '#202020',
+            SHARE_CHAT_INPUT_BACKGROUND: '#000000',
 
             CHAT_INPUT_ICON_DEFAULT_TINT: '#A0A0A0',
             CHAT_INPUT_ACTION_ICON_ACTIVE_TINT: '#FFFFFF',
+            CHAT_INPUT_ACTION_BUTTON_BACKGROUND: '#000000',
+            CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT: '#A0A0A0',
+            CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND: '#BDBDBD',
+            CHAT_INPUT_SEND_BUTTON_ICON_ACTIVE_TINT: '#080808',
 
             BACKGROUND_BASE_LOW: '#080808',
             BACKGROUND_BASE_LOWER: '#030303',
@@ -103,6 +122,8 @@ export default plugin({
             BRAND_345: '#888888',
             BRAND_500: '#BDBDBD',
             FOCUS_PRIMARY: '#A0A0A0',
+            PRIMARY_700: '#000000',
+            PLUM_11: '#0000001F',
 
             GREEN_0: '#19734D',
             GREEN_260: '#95CCB0',
@@ -130,6 +151,7 @@ export default plugin({
             NEUTRAL_5: '#EAEAEA',
             NEUTRAL_16: '#BDBDBD',
             NEUTRAL_23: '#A0A0A0',
+            NEUTRAL_25: '#777777',
             NEUTRAL_29: '#888888',
             NEUTRAL_31: '#777777',
             NEUTRAL_63: '#000000',
@@ -206,6 +228,8 @@ export default plugin({
                 semantic: {
                     darker: { ...semantic },
                     dark: { ...semantic },
+                    midnight: { ...semantic },
+                    light: { ...semantic },
                 },
                 raw,
             }),
