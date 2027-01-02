@@ -203,8 +203,16 @@ export default plugin({
                         name: 'black',
                         getColors: () => ({
                                 semantic: {
-                                        darker: { ...semantic },
-                                        dark: { ...semantic },
+                                        darker: {
+                                                ...semantic,
+                                                MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
+                                                MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
+                                        },
+                                        dark: {
+                                                ...semantic,
+                                                MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
+                                                MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
+                                        },
                                 },
                                 raw,
                         }),
