@@ -43,7 +43,7 @@ export default plugin({
 
             REACTION_BACKGROUND_DEFAULT: '#000000',
             REACTION_BACKGROUND_REACTED_DEFAULT: '#242424',
-            REACTION_BORDER_DEFAULT: '#303030',
+            REACTION_BORDER_DEFAULT: '#000000',
             REACTION_BORDER_REACTED_DEFAULT: '#BDBDBD',
             REACTION_TEXT_DEFAULT: '#D0D0D0',
 
@@ -93,6 +93,28 @@ export default plugin({
             CHAT_INPUT_ACTION_BUTTON_ICON_DEFAULT_TINT: '#A0A0A0',
             CHAT_INPUT_SEND_BUTTON_ACTIVE_BACKGROUND: '#BDBDBD',
             CHAT_INPUT_SEND_BUTTON_ICON_ACTIVE_TINT: '#080808',
+            MOBILE_KEYBOARD_PANEL_BACKGROUND: '#000000',
+            MOBILE_KEYBOARD_GAP_BACKGROUND: '#000000',
+            MOBILE_COMMAND_CATEGORIES_BACKGROUND: '#000000',
+            MOBILE_EMOJI_BUTTON_BACKGROUND: '#00000000',
+            MOBILE_EXPRESSION_PICKER_BACKGROUND_DEFAULT: '#000000',
+            MOBILE_ACTIONSHEET_GRADIENT_BACKGROUND_DEFAULT: '#000000',
+            MOBILE_ALERT_BACKGROUND_DEFAULT: '#000000',
+            MOBILE_COACHMARK_BACKGROUND_DEFAULT: '#000000',
+            MOBILE_FLOATINGBAR_BACKGROUND_HIGHER: '#000000',
+            MOBILE_THREAD_EMBED_BACKGROUND: '#000000',
+            MODAL_BACKGROUND: '#000000',
+            MODAL_FOOTER_BACKGROUND: '#000000',
+            CHAT_BANNER_BG: '#000000',
+            ANDROID_NAVIGATION_BAR_BACKGROUND: '#000000',
+            BACKGROUND_MOD_MUTED: '#00000000',
+            BACKGROUND_MOD_NORMAL: '#00000000',
+            BACKGROUND_MOD_STRONG: '#00000000',
+            BACKGROUND_MOD_SUBTLE: '#00000000',
+            CARD_MUTED_BG: '#00000000',
+            CARD_SECONDARY_BACKGROUND_DEFAULT: '#00000000',
+            CARD_SECONDARY_BG: '#000000',
+            EMBED_BACKGROUND_ALTERNATE: '#00000000',
 
             BACKGROUND_BASE_LOW: '#000000',
             BACKGROUND_BASE_LOWER: '#000000',
@@ -139,8 +161,32 @@ export default plugin({
             BRAND_345: '#888888',
             BRAND_500: '#BDBDBD',
             FOCUS_PRIMARY: '#A0A0A0',
+            PRIMARY_600: '#000000',
+            PRIMARY_630: '#000000',
+            PRIMARY_645: '#000000',
+            PRIMARY_660: '#000000',
             PRIMARY_700: '#000000',
+            PRIMARY_730: '#000000',
+            PRIMARY_760: '#000000',
+            PRIMARY_800: '#000000',
+            PRIMARY_830: '#000000',
+            PRIMARY_860: '#000000',
             PLUM_11: '#000000',
+            PLUM_12: '#000000',
+            PLUM_13: '#000000',
+            PLUM_14: '#000000',
+            PLUM_15: '#000000',
+            PLUM_16: '#000000',
+            PLUM_17: '#000000',
+            PLUM_18: '#000000',
+            PLUM_19: '#000000',
+            PLUM_20: '#000000',
+            PLUM_21: '#000000',
+            PLUM_22: '#000000',
+            PLUM_23: '#000000',
+            PLUM_24: '#000000',
+            PLUM_25: '#000000',
+            PLUM_26: '#000000',
 
             GREEN_0: '#19734D',
             GREEN_260: '#95CCB0',
@@ -163,12 +209,12 @@ export default plugin({
             RED_NEW_45: '#DA373C',
             RED_NEW_50: '#F04747',
 
-            NEUTRAL_1: '#000000',
+            NEUTRAL_1: '#FFFFFF',
             NEUTRAL_2: '#F5F5F5',
             NEUTRAL_5: '#EAEAEA',
             NEUTRAL_10: '#EAEAEA',
             NEUTRAL_16: '#BDBDBD',
-            NEUTRAL_23: '#000000',
+            NEUTRAL_23: '#A0A0A0',
             NEUTRAL_25: '#777777',
             NEUTRAL_29: '#A0A0A0',
             NEUTRAL_31: '#777777',
@@ -273,16 +319,34 @@ export default plugin({
             WHITE_500: '#FFFFFF',
         };
 
+        // Adapt to the exact raw palette of the installed Discord build (e.g. 359.24):
+        // every dark NEUTRAL_/PRIMARY_/PLUM_ raw becomes black, keeping its alpha.
+        // Light steps stay light for text, which is pinned by semantic overrides.
+        const resolveRaw = (discord) => {
+            const resolved = { ...raw };
+            for (const [name, value] of Object.entries(discord?.raw ?? {})) {
+                const match = /^(NEUTRAL|PRIMARY|PLUM)_(\d+)$/.exec(name);
+                if (!match || !/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value)) continue;
+                const step = Number(match[2]);
+                const isDark =
+                    (match[1] === 'NEUTRAL' && step >= 60) ||
+                    (match[1] === 'PRIMARY' && step >= 600) ||
+                    (match[1] === 'PLUM' && step >= 11);
+                if (isDark) resolved[name] = '#000000' + value.slice(7);
+            }
+            return resolved;
+        };
+
         themes.registerTheme('shin\'s themes', 'black', {
             name: 'black',
-            getColors: () => ({
+            getColors: discord => ({
                 semantic: {
                     darker: { ...semantic },
                     dark: { ...semantic },
                     midnight: { ...semantic },
                     light: { ...semantic },
                 },
-                raw,
+                raw: resolveRaw(discord),
             }),
         });
     },
