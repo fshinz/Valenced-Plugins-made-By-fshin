@@ -132,6 +132,7 @@ export default plugin({
             NEUTRAL_23: '#A0A0A0',
             NEUTRAL_29: '#888888',
             NEUTRAL_31: '#777777',
+            NEUTRAL_63: '#000000',
             NEUTRAL_64: '#151515',
             NEUTRAL_73: '#101010',
             NEUTRAL_76: '#0D0D0D',
