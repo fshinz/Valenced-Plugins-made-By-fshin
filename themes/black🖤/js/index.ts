@@ -32,7 +32,7 @@ export default plugin({
                         INPUT_ICON_DEFAULT: '#A0A0A0',
                         INTERACTIVE_ICON_DEFAULT: '#BDBDBD',
 
-                        MOBILE_ACTIONSHEET_BACKGROUND: '#080808',
+                        MOBILE_ACTIONSHEET_BACKGROUND: '#000000',
                         MOBILE_EMBED_BACKGROUND_DEFAULT: '#0D0D0D',
                         MOBILE_FLOATING_ACCESSORY_BACKGROUND: '#101010',
                         MOBILE_FLOATINGBAR_BACKGROUND: '#080808',
@@ -53,7 +53,7 @@ export default plugin({
 
                         REDESIGN_BUTTON_TERTIARY_BACKGROUND: '#1A1A1A',
 
-                        CHANNEL_BACKGROUND_DEFAULT: '#050505',
+                        CHANNEL_BACKGROUND_DEFAULT: '#000000',
                         STANDALONE_CHANNEL_CONTENT_BACKGROUND: '#050505',
 
                         MOBILE_GUILDBAR_ICON_BACKGROUND_DEFAULT: '#101010',
