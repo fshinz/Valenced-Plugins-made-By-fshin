@@ -1,99 +1,74 @@
 export default plugin({
     start({ themes }) {
         themes.registerGroup('black-theme', {
-            name: 'themes made by shin',
+            name: 'black🖤',
             description: 'minimal black theme',
         });
 
         const semantic = {
             BACKGROUND_BRAND: '#BDBDBD',
-
             CONTROL_CONNECTED_BACKGROUND_DEFAULT: '#AFAFAF',
             CONTROL_CRITICAL_PRIMARY_BACKGROUND_DEFAULT: '#DA373C',
             CONTROL_CRITICAL_PRIMARY_TEXT_DEFAULT: '#FFFFFF',
             CONTROL_CRITICAL_SECONDARY_BACKGROUND_DEFAULT: '#202020',
             CONTROL_EXPRESSIVE_BACKGROUND_DEFAULT: '#BDBDBD',
-
             CONTROL_ICON_ONLY_ICON_DEFAULT: '#D0D0D0',
             CONTROL_OVERLAY_SECONDARY_BACKGROUND_DEFAULT: '#FFFFFF14',
-
             CONTROL_PRIMARY_BACKGROUND_DEFAULT: '#BDBDBD',
             CONTROL_PRIMARY_TEXT_DEFAULT: '#080808',
-
             CONTROL_SECONDARY_BACKGROUND_ACTIVE: '#FFFFFF20',
             CONTROL_SECONDARY_BACKGROUND_DEFAULT: '#FFFFFF0A',
             CONTROL_SECONDARY_BORDER_DEFAULT: '#404040',
             CONTROL_SECONDARY_TEXT_DEFAULT: '#E0E0E0',
-
             EMBED_BACKGROUND: '#0D0D0D',
-
             ICON_FEEDBACK_CRITICAL: '#F04747',
             ICON_SUBTLE: '#909090',
             INPUT_ICON_DEFAULT: '#A0A0A0',
             INTERACTIVE_ICON_DEFAULT: '#BDBDBD',
-
             MOBILE_ACTIONSHEET_BACKGROUND: '#080808',
             MOBILE_EMBED_BACKGROUND_DEFAULT: '#0D0D0D',
             MOBILE_FLOATING_ACCESSORY_BACKGROUND: '#101010',
             MOBILE_FLOATINGBAR_BACKGROUND: '#080808',
             MOBILE_FLOATINGBAR_BACKGROUND_NAMEPLATE: '#080808',
-
             REACTION_BACKGROUND_DEFAULT: '#101010',
             REACTION_BACKGROUND_REACTED_DEFAULT: '#242424',
             REACTION_BORDER_DEFAULT: '#303030',
             REACTION_BORDER_REACTED_DEFAULT: '#BDBDBD',
             REACTION_TEXT_DEFAULT: '#D0D0D0',
-
             TEXT_LINK: '#D4D4D4',
-
             STATUS_DANGER: '#DA373C',
             STATUS_DANGER_TEXT: '#FFFFFF',
-
             POLLS_VOTED_FILL: '#BDBDBD',
-
             REDESIGN_BUTTON_TERTIARY_BACKGROUND: '#1A1A1A',
-
             CHANNEL_BACKGROUND_DEFAULT: '#050505',
             STANDALONE_CHANNEL_CONTENT_BACKGROUND: '#050505',
-
             MOBILE_GUILDBAR_ICON_BACKGROUND_DEFAULT: '#101010',
             MOBILE_GUILDBAR_ICON_DEFAULT: '#C0C0C0',
-
             GUILD_FOLDER_BACKGROUND: '#0D0D0D',
-
             REDESIGN_CHANNEL_NAME_TEXT: '#EAEAEA',
             REDESIGN_CHANNEL_NAME_MUTED_TEXT: '#777777',
             CHANNEL_ICON: '#888888',
-
             MOBILE_CHANNEL_ITEM_BACKGROUND_SELECTED: '#1A1A1A',
-
             MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
             MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
             MOBILE_CHATINPUT_BORDER_DEFAULT: '#202020',
             MOBILE_CHATINPUT_BORDER_ACTIVE: '#505050',
-
             CHAT_INPUT_ICON_DEFAULT_TINT: '#A0A0A0',
             CHAT_INPUT_ACTION_ICON_ACTIVE_TINT: '#FFFFFF',
-
             BACKGROUND_BASE_LOW: '#080808',
             BACKGROUND_BASE_LOWER: '#030303',
             BACKGROUND_BASE_LOWEST: '#000000',
-
             BACKGROUND_SURFACE_HIGH: '#101010',
             BACKGROUND_SURFACE_HIGHEST: '#151515',
-
             CARD_BACKGROUND_DEFAULT: '#0D0D0D',
-
             TABLEROW_BACKGROUND_DEFAULT: '#FFFFFF08',
             TABLEROW_BACKGROUND_PRESSED: '#FFFFFF12',
-
             TEXT_DEFAULT: '#EAEAEA',
             TEXT_MUTED: '#777777',
             TEXT_BRAND: '#FFFFFF',
         };
 
         const raw = {
-            // Brand and focus
             BLUE_NEW_27: '#D4D4D4',
             BLUE_NEW_37: '#D4D4D4',
             BLURPLE_14: '#D4D4D4',
@@ -105,7 +80,6 @@ export default plugin({
             BRAND_500: '#BDBDBD',
             FOCUS_PRIMARY: '#A0A0A0',
 
-            // Preserve readable status colors
             GREEN_0: '#19734D',
             GREEN_260: '#95CCB0',
             GREEN_300: '#8CC6A8',
@@ -127,7 +101,6 @@ export default plugin({
             RED_NEW_45: '#DA373C',
             RED_NEW_50: '#F04747',
 
-            // Neutral palette
             NEUTRAL_1: '#FFFFFF',
             NEUTRAL_2: '#F5F5F5',
             NEUTRAL_5: '#EAEAEA',
@@ -148,7 +121,6 @@ export default plugin({
             NEUTRAL_96: '#000000',
             NEUTRAL_100: '#000000',
 
-            // White opacity levels
             OPACITY_1: '#FFFFFF05',
             OPACITY_4: '#FFFFFF0A',
             OPACITY_8: '#FFFFFF14',
@@ -175,7 +147,6 @@ export default plugin({
             OPACITY_92: '#FFFFFFEB',
             OPACITY_96: '#FFFFFFF5',
 
-            // Black opacity levels
             OPACITY_BLACK_1: '#00000005',
             OPACITY_BLACK_4: '#0000000A',
             OPACITY_BLACK_8: '#00000014',
@@ -202,7 +173,6 @@ export default plugin({
             OPACITY_BLACK_92: '#000000EB',
             OPACITY_BLACK_96: '#000000F5',
 
-            // Discord white tokens
             WHITE: '#FFFFFF',
             WHITE_500: '#FFFFFF',
         };
