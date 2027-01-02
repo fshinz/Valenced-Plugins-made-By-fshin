@@ -53,7 +53,7 @@
       "description": "just a cool black theme",
       "author": "shin <1381008677301129257>",
       "channels": {
-        "latest": "1.0.12"
+        "latest": "1.0.13"
       },
       "versions": {
         "1.0.1": {
@@ -108,6 +108,22 @@
           "url": "https://fshinz.github.io/Valenced-Plugins-made-By-fshin/pool/shin.black-themes@1.0.12.zip",
           "sha256": "178a058a1e837082323e2efee869b706b8c80ed785b070ec84125df13e3319a5",
           "size": 2038,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.13": {
+          "url": "https://fshinz.github.io/Valenced-Plugins-made-By-fshin/pool/shin.black-themes@1.0.13.zip",
+          "sha256": "bf9c16703f088c6d0f7d9a5c55520f13e4701b36cd7dad49612a6cf917d069be",
+          "size": 2019,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
