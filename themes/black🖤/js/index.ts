@@ -181,8 +181,6 @@ export default plugin({
             name: 'black',
             getColors: () => ({
                 semantic: {
-                    darker: { ...semantic },
-                    dark: { ...semantic },
                     midnight: { ...semantic },
                 },
                 raw,
