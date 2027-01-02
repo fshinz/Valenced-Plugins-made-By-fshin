@@ -70,19 +70,16 @@ export default plugin({
 
             MOBILE_CHANNEL_ITEM_BACKGROUND_SELECTED: '#1A1A1A',
 
-            // Composer (unsent message holder) — black on every Discord version,
-            // with a visible grey outline.
             MOBILE_CHATINPUT_BACKGROUND_DEFAULT: '#000000',
             MOBILE_CHATINPUT_BACKGROUND_ACTIVE: '#000000',
-            MOBILE_CHATINPUT_BORDER_DEFAULT: '#404040',
-            MOBILE_CHATINPUT_BORDER_ACTIVE: '#606060',
+            MOBILE_CHATINPUT_BORDER_DEFAULT: '#000000',
+            MOBILE_CHATINPUT_BORDER_ACTIVE: '#000000',
             CHAT_INPUT_BACKGROUND: '#000000',
             CHAT_INPUT_CONTAINER_BACKGROUND: '#000000',
             CHANNELTEXTAREA_BACKGROUND: '#000000',
             REDESIGN_CHAT_INPUT_BACKGROUND: '#000000',
             INPUT_BACKGROUND_DEFAULT: '#000000',
-            INPUT_BORDER_DEFAULT: '#404040',
-            INPUT_PLACEHOLDER_TEXT_DEFAULT: '#777777',
+            INPUT_BORDER_DEFAULT: '#000000',
             SHARE_CHAT_INPUT_BACKGROUND: '#000000',
 
             // Keep the keyboard black.
@@ -110,7 +107,6 @@ export default plugin({
         };
 
         const raw = {
-            // Brand and focus
             BLUE_NEW_27: '#D4D4D4',
             BLUE_NEW_37: '#D4D4D4',
             BLURPLE_14: '#D4D4D4',
@@ -122,12 +118,12 @@ export default plugin({
             BRAND_500: '#BDBDBD',
             FOCUS_PRIMARY: '#A0A0A0',
 
-            // Composer raw backings (redesigned composer).
+            // Composer raw backings (Onyx + redesigned composer).
+            NEUTRAL_87: '#000000',
             PRIMARY_630: '#000000',
             PRIMARY_660: '#000000',
             PRIMARY_700: '#000000',
 
-            // Preserve readable status colors
             GREEN_0: '#19734D',
             GREEN_260: '#95CCB0',
             GREEN_300: '#8CC6A8',
@@ -149,7 +145,6 @@ export default plugin({
             RED_NEW_45: '#DA373C',
             RED_NEW_50: '#F04747',
 
-            // Neutral palette
             NEUTRAL_1: '#FFFFFF',
             NEUTRAL_2: '#F5F5F5',
             NEUTRAL_5: '#EAEAEA',
@@ -164,13 +159,11 @@ export default plugin({
             NEUTRAL_79: '#0D0D0D',
             NEUTRAL_83: '#080808',
             NEUTRAL_86: '#050505',
-            NEUTRAL_87: '#000000',
             NEUTRAL_90: '#030303',
             NEUTRAL_92: '#020202',
             NEUTRAL_96: '#000000',
             NEUTRAL_100: '#000000',
 
-            // White opacity levels
             OPACITY_1: '#FFFFFF05',
             OPACITY_4: '#FFFFFF0A',
             OPACITY_8: '#FFFFFF14',
@@ -197,7 +190,6 @@ export default plugin({
             OPACITY_92: '#FFFFFFEB',
             OPACITY_96: '#FFFFFFF5',
 
-            // Black opacity levels
             OPACITY_BLACK_1: '#00000005',
             OPACITY_BLACK_4: '#0000000A',
             OPACITY_BLACK_8: '#00000014',
@@ -224,7 +216,6 @@ export default plugin({
             OPACITY_BLACK_92: '#000000EB',
             OPACITY_BLACK_96: '#000000F5',
 
-            // Discord white tokens
             WHITE: '#FFFFFF',
             WHITE_500: '#FFFFFF',
         };
